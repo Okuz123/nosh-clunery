@@ -187,7 +187,7 @@ export default function App(){
  const gstTotal=cart.reduce((sum,x)=>sum+lineGst(x),0);
  const cgstTotal=cart.reduce((sum,x)=>sum+Math.round(lineGst(x)*50)/100,0);
  const specialDiscountPercent=Number(customerSpecialDiscount?.discount_percent||0);
- const specialDiscountAmount=Math.round(total*specialDiscountPercent)/100;
+ const specialDiscountAmount=cart.reduce((sum,x)=>sum+Math.round(Number(x.price)*x.qty*specialDiscountPercent)/100,0);
  const customerAdjustedSubtotal=Math.max(0,total-specialDiscountAmount);
  const customerAdjustedGst=cart.reduce((sum,x)=>sum+lineGst({...x,price:Number(x.price)*(1-specialDiscountPercent/100)}),0);
  const customerAdjustedCgst=cart.reduce((sum,x)=>sum+Math.round(lineGst({...x,price:Number(x.price)*(1-specialDiscountPercent/100)})*50)/100,0);

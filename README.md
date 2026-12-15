@@ -1,35 +1,41 @@
 # NOSH — A Culinary Kitchen
 
-Restaurant-focused responsive website for NOSH in Qazi Bagh, KP Road, Anantnag. React + Vite frontend and a dedicated Supabase Postgres/Auth/Storage backend.
+Responsive, multi-page restaurant website for NOSH in Qazi Bagh, KP Road, Anantnag. React + Vite frontend with Supabase Postgres/Auth/Storage and a Cloudflare Worker deployment.
 
-## Website features
-- Restaurant landing page, story, menu, video, visit details and directions
-- Menu category filtering and search; add-to-bag controls
-- Cart and WhatsApp order handoff
-- Supabase email/password sign-up and sign-in
-- Customer order persistence for signed-in users, with database-side price calculation
-- Table request flow (WhatsApp confirmation; database record for signed-in users)
-- Public enquiry form with database persistence and WhatsApp follow-up
-- Full 72-item public-listing menu seeded into Supabase (prices and availability must be verified by the owner)
-- Staff/admin dashboard for reviewing orders, table requests and customer enquiries; updating their statuses; and managing menu prices and availability, plus adding menu items
-- Supabase Storage bucket for restaurant media
-- RLS policies for profiles, menu, orders, reservations, settings, promotions and activity
+## Public pages
+- Home, Our Story, Full Menu, one page per menu category, Gallery, Reviews, Contact
+- Order Online, customer account/order history, order tracking, table reservation requests
+- Continuous maintenance/testing notice and call/WhatsApp contact: +91 84938 30840
 
-## Run
-- Install Node.js 20+
+## Ordering and operations
+- Menu reads from Supabase; current database contains 72 menu items across active categories.
+- Customer sign-in is required to place orders. Prices are calculated server-side from the live menu.
+- Delivery orders require browser location and are server-validated within a 5 km radius of the listed NOSH coordinates (33.73738, 75.15018). Pickup is also available.
+- Each order gets a private 12-character tracking code. Customers use order number + tracking code; the public tracking Edge Function returns only status, order type, timestamps and total.
+- Table requests and enquiries can be submitted without signing in; staff must confirm requests.
+- Admin dashboard (staff/admin only) lists orders, table requests and enquiries; staff can update statuses and manage menu items, prices, availability and categories.
+- No payment gateway or live driver GPS is integrated. Delivery charges and final acceptance are confirmed by NOSH.
+
+## Run locally
+- Node.js 20+
 - `npm install`
-- Copy `.env.example` to `.env.local` and add the NOSH Supabase URL and publishable key
+- Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local`
 - `npm run dev`
-- `npm run build` for production output in `dist/`
+- `npm run build` outputs to `dist/`
 
 ## Supabase
-Dedicated project ref: `hbsazmdslhqzogryhoqh` (Asia South / Mumbai region). The database schema and order RPC have already been applied to this project. The migration files are included for reproducibility. Supabase Auth uses email/password. The publishable key is intended for browser use; never add a service-role/secret key to the client.
+Project ref: `hbsazmdslhqzogryhoqh` (Mumbai region). Database migrations are in `supabase/migrations`. The `track-order` Edge Function is in `supabase/functions/track-order/index.ts` and is deployed to the linked project. Never put a Supabase service-role key in frontend code; the public site uses only the publishable key.
 
-### Create first admin
-Follow `ADMIN_SETUP.md` after the owner signs up. Admin promotion is a manual owner-controlled database action; role cannot be self-edited through the website.
+### First admin
+Create a customer account using the owner email, then promote that account to admin from the Supabase SQL editor using the setup instructions in `ADMIN_SETUP.md`. The website does not allow users to change their own role.
 
-## Deploy
-Connect the GitHub repo to Cloudflare Pages using Git integration. Production branch: `main`; build command: `npm run build`; output directory: `dist`. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the Cloudflare Pages environment settings. Add the production domain to Supabase Auth redirect URLs. Cloudflare account authorization and first project creation must be completed by the account owner in the Cloudflare dashboard; this repository connection alone does not deploy the site.
+## Cloudflare
+The current deployment log showed the project running as a Cloudflare Worker at `nosh-clunery.ovais230823.workers.dev`, rather than a Pages project. Git pushes trigger the connected Cloudflare build/deploy integration. The site uses SPA fallback for nested routes.
 
-## Owner verification before launch
-The 72-item menu was transcribed from a public third-party listing last updated 16 Oct 2026; verify every item, price, dietary tag and image with the restaurant before launch. The menu's dish images are illustrative stock photos, not verified NOSH food photography. Verify phone numbers, opening hours, address, booking policy and social accounts. Public listings disagree on hours; the website therefore asks visitors to call. Replace sample stock food imagery with actual restaurant photography. Orders and table requests need direct restaurant confirmation; no payment gateway is configured.
+## Owner verification before public launch
+- The 72 menu items were transcribed from third-party public listings; the restaurant must confirm every dish, price, dietary tag and availability.
+- Dish and gallery images currently use illustrative stock photography. They are not verified original NOSH photographs. Replace them with restaurant-owned/approved photos before launch.
+- Public business listings have differing details for phone numbers and hours. This website uses the new contact number supplied by the owner and advises callers to confirm operating hours.
+- The 5 km delivery check is centred on the public listing coordinates. Confirm the exact restaurant pin and delivery boundary with the owner.
+- Orders and table requests remain requests until NOSH confirms them. No payment gateway or live courier GPS is configured.
+- Keep the maintenance/testing banner visible until the owner has verified the menu, photos, contact details, service area and admin account.

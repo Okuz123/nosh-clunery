@@ -11,7 +11,7 @@ Restaurant-focused responsive website for NOSH in Qazi Bagh, KP Road, Anantnag. 
 - Table request flow (WhatsApp confirmation; database record for signed-in users)
 - Public enquiry form with database persistence and WhatsApp follow-up
 - Full 72-item public-listing menu seeded into Supabase (prices and availability must be verified by the owner)
-- Staff/admin dashboard for reviewing orders, table requests and customer enquiries; updating their statuses; and adding menu items
+- Staff/admin dashboard for reviewing orders, table requests and customer enquiries; updating their statuses; and managing menu prices and availability, plus adding menu items
 - Supabase Storage bucket for restaurant media
 - RLS policies for profiles, menu, orders, reservations, settings, promotions and activity
 

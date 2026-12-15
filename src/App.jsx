@@ -52,7 +52,7 @@ const restaurantOrderWhatsAppMessage=o=>[
  fieldLine('Delivery address',o.delivery_address),fieldLine('Customer notes',o.notes),'','ITEM DETAILS',
  (o.items||[]).map(i=>(i.quantity||i.qty||1)+' × '+i.name+(i.price!=null?' — '+money(i.price)+' each':'')).join('\n'),'',
  fieldLine('Subtotal',moneyExact(o.subtotal)),fieldLine('Discount',moneyExact(o.discount_total)),
- fieldLine('GST',moneyExact(o.gst_total)),fieldLine('Estimated total',moneyExact(o.total_amount)),
+ fieldLine('GST',moneyExact(o.gst_total)),fieldLine('Doorstep delivery fee',moneyExact(o.delivery_fee)),fieldLine('Estimated total',moneyExact(o.total_amount)),
  fieldLine('Tracking code',o.tracking_code),'',
  'Please review and confirm this order in the NOSH admin dashboard.'
 ].filter(Boolean).join('\n');

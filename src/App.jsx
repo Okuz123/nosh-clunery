@@ -156,7 +156,8 @@ export default function App(){
   const errors=[o.error,b.error,q.error,m.error,k.error,a.error].filter(Boolean);
   if(errors.length)setNotice('Some dashboard sections could not load: '+errors.map(x=>x.message).join(' · '));
   const {data:categoryRows,error:categoryError}=await supabase.from('menu_categories').select('*').order('sort_order');
-  if(categoryError)setNotice('Categories could not be loaded: '+categoryError.message);\n  setAdminData({orders:o.data||[],reservations:b.data||[],inquiries:q.data||[],items:m.data||[],categories:categoryRows||[],users:u.data||[],combos:k.data||[],activity:a.data||[]});
+  if(categoryError)setNotice('Categories could not be loaded: '+categoryError.message);
+  setAdminData({orders:o.data||[],reservations:b.data||[],inquiries:q.data||[],items:m.data||[],categories:categoryRows||[],users:u.data||[],combos:k.data||[],activity:a.data||[]});
   if(['owner','superowner'].includes(profile?.role)) await loadOwnerTeam();
 }
 

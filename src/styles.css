@@ -633,3 +633,16 @@ body{background:#fffefa;color:#17251f;font-family:'DM Sans',sans-serif;-webkit-f
 .status-steps span{padding:10px 12px;border:1px solid #e3ded4;border-radius:9px;color:#81796e;background:#faf8f3;font-size:12px}
 .status-steps span.done{border-color:#b7c5b8;background:#edf3ed;color:#203c2c;font-weight:800}
 @media(max-width:650px){.owner-order-controls{width:100%;min-width:0;display:grid;grid-template-columns:1fr 1fr}.order-feedback-form{padding:14px}.status-steps{grid-template-columns:1fr 1fr}}
+
+
+/* Refined per-order feedback experience */
+.order-feedback-form{box-shadow:0 12px 30px rgba(35,48,37,.06);position:relative;overflow:hidden}
+.order-feedback-form:before{content:"NOSH · YOUR EXPERIENCE";display:block;color:#a15a3b;font-size:9px;font-weight:900;letter-spacing:.18em}
+.order-feedback-form p{margin:0;color:#6b665c;font-size:12px;line-height:1.6}
+.order-feedback-form label{font-size:12px;line-height:1.45}
+.order-feedback-form select:focus,.order-feedback-form textarea:focus{outline:0;border-color:#b68a53;box-shadow:0 0 0 3px rgba(182,138,83,.14)}
+.order-feedback-form .button{min-height:48px;border-radius:999px;font-weight:800}
+.order-feedback-form .button:disabled{opacity:.6;cursor:wait}
+.success-note{display:block;margin-top:12px;padding:12px 14px;border-radius:10px;background:#edf4ed;color:#24452e;font-weight:750;line-height:1.5}
+.owner-record a,.admin-record a{color:#945034;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:650px){.order-feedback-form{gap:14px;margin-top:16px}.order-feedback-form select,.order-feedback-form textarea{font-size:16px;min-height:48px}.order-feedback-form h3{font-size:22px}}

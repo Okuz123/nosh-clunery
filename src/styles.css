@@ -65,3 +65,27 @@ html{scroll-padding-top:100px;scroll-padding-bottom:42vh}body{min-height:100%;ov
  .auth-page .field:focus-within{scroll-margin-bottom:45vh}
  .site-footer{scroll-margin-top:90px}
 }
+
+
+/* Android/iOS sign-in stability: native focus scrolling only; no viewport scroll script. */
+html{scroll-behavior:auto;scroll-padding-top:96px;scroll-padding-bottom:16px}
+.auth-page{min-width:0}
+.auth-panel,.auth-panel-inner,.auth-form,.auth-form .field{min-width:0}
+.auth-form .field input{width:100%;min-width:0;font-size:16px;line-height:1.35;scroll-margin-top:100px;scroll-margin-bottom:18px;touch-action:manipulation}
+.auth-form .field input:focus{position:relative;z-index:1}
+.auth-submit{touch-action:manipulation}
+@media(max-width:760px){
+ .auth-page{display:flex;flex-direction:column;min-height:0}
+ .auth-visual{height:190px;min-height:190px;flex:none}
+ .auth-visual-copy{padding:18px 22px}
+ .auth-panel{display:block;padding:28px 20px 48px;overflow:visible}
+ .auth-panel-inner{width:100%;max-width:520px;margin:0 auto}
+ .auth-panel-inner h2{font-size:clamp(36px,10vw,44px)}
+ .auth-intro{margin-bottom:20px}
+ .auth-form{gap:15px}
+ .auth-form .field input{min-height:52px;padding:14px;font-size:16px}
+ .auth-form .field{scroll-margin-top:96px;scroll-margin-bottom:16px}
+ .auth-form .field:focus-within{scroll-margin-top:96px;scroll-margin-bottom:16px}
+ .auth-submit{min-height:52px}
+ body:has(.auth-page input:focus) .floating-call{display:none}
+}

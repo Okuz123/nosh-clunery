@@ -666,3 +666,47 @@ body{background:#fffefa;color:#17251f;font-family:'DM Sans',sans-serif;-webkit-f
 .header-actions .header-logout-button{border:1px solid var(--rust);border-radius:30px;background:transparent;color:var(--rust);padding:10px 12px;font-size:11px;font-weight:700;white-space:nowrap}.header-actions .header-logout-button:hover{background:var(--rust);color:white}@media(max-width:760px){.header-actions .header-logout-button{padding:9px 8px;font-size:9px}}@media(max-width:420px){.header-actions .header-logout-button{padding:8px 6px;font-size:8px}}
 
 .owner-console-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.owner-console-actions button{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:11px 15px;font-size:11px;font-weight:700}.owner-console-actions button:last-child{border-color:var(--rust);color:var(--rust)}@media(max-width:600px){.owner-console-actions{width:100%}.owner-console-actions button{flex:1}}
+
+
+/* Owner-only customer management */
+.owner-customer-directory{display:grid;gap:18px}
+.owner-customer-card{border:1px solid var(--line);background:var(--paper);padding:20px;display:grid;gap:16px;min-width:0}
+.owner-customer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.owner-customer-head h3{margin:0 0 6px;font:600 23px Georgia,serif}
+.owner-customer-head p{margin:0 0 5px;overflow-wrap:anywhere}
+.owner-customer-head small,.owner-customer-grid small,.owner-customer-event small{color:var(--muted);font-size:11px}
+.owner-customer-badge{font-size:9px;letter-spacing:.13em;border:1px solid var(--line);padding:7px 9px;color:var(--muted)}
+.owner-customer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.owner-customer-grid>div{background:var(--paper-2);padding:13px;min-width:0;display:grid;gap:6px}
+.owner-customer-grid b{font-size:12px;font-weight:600;overflow-wrap:anywhere}
+.owner-customer-grid small{overflow-wrap:anywhere}
+.owner-customer-statuses{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.owner-customer-statuses>b,.owner-customer-statuses span{font-size:11px;padding:7px 9px;background:var(--paper-2);border:1px solid var(--line)}
+.owner-customer-details{border-top:1px solid var(--line);padding-top:13px}
+.owner-customer-details summary{cursor:pointer;font-weight:700;font-size:12px}
+.owner-customer-details h4,.owner-customer-form h4{font-size:12px;margin:15px 0 9px}
+.owner-customer-order,.owner-customer-event{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:11px}
+.owner-customer-order span{display:grid;gap:4px;min-width:0}
+.owner-customer-order small,.owner-customer-event span{color:var(--muted);overflow-wrap:anywhere}
+.owner-customer-event{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.owner-customer-event small{grid-column:1/-1;overflow-wrap:anywhere}
+.owner-customer-actions{display:flex;gap:14px;flex-wrap:wrap}
+.owner-customer-actions a{font-size:11px;font-weight:700;color:var(--rust)}
+.owner-customer-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:15px;background:var(--paper-2);border:1px solid var(--line)}
+.owner-customer-form h4,.owner-customer-form>small{grid-column:1/-1;margin:0}
+.owner-customer-form label{display:grid;gap:6px;font-size:11px;font-weight:700}
+.owner-customer-form input,.owner-customer-form textarea{width:100%;min-width:0;border:1px solid var(--line);background:var(--paper);padding:11px;font:inherit}
+.owner-customer-form button{justify-self:start}
+.owner-customer-form .owner-remove-discount{background:transparent;border:1px solid var(--line);padding:10px 14px;color:var(--rust);font-size:11px;font-weight:700}
+.owner-message-form{margin-top:-8px}
+.admin-customer-record{align-items:flex-start}
+.admin-customer-record .admin-record-main{min-width:0}
+.admin-customer-record small{display:block;margin-top:5px;overflow-wrap:anywhere}
+@media(max-width:680px){
+ .owner-customer-card{padding:14px}
+ .owner-customer-grid{grid-template-columns:1fr}
+ .owner-customer-form{grid-template-columns:1fr}
+ .owner-customer-form h4,.owner-customer-form>small{grid-column:auto}
+ .owner-customer-event{grid-template-columns:1fr}
+ .owner-customer-event small{grid-column:auto}
+}

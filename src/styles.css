@@ -6,3 +6,14 @@
 /* Mobile form usability: keep focused fields clear of the on-screen keyboard. */
 html{scroll-padding-top:100px;scroll-padding-bottom:42vh}body{min-height:100%;overflow-x:hidden}.field input,.field textarea,.field select{font-size:16px;scroll-margin-block:130px}.form-card{scroll-margin-block:110px 45vh}.form-card button,.form-card input,.form-card textarea,.form-card select{touch-action:manipulation}@media(max-width:760px){html{scroll-padding-bottom:48vh}.form-card{padding:20px 16px;margin-bottom:30vh}.form-card:focus-within{scroll-margin-bottom:50vh}.field input,.field textarea,.field select{min-height:46px}.field textarea{min-height:100px}.page-section{padding-bottom:48vh}.notice-toast{bottom:12px;max-width:92vw}.site-header{position:sticky;top:0}}
 .setup-help{padding:14px;background:#fff8e9;border:1px solid #e2c99f;color:#57422a;font-size:11px;line-height:1.7}.setup-help p{margin:7px 0 0}.setup-help code{overflow-wrap:anywhere;background:#f0e5d4;padding:2px 4px}
+
+/* Final mobile keyboard correction: do not reserve fake space below every form.
+   The app's visualViewport handler scrolls the active field only when needed. */
+@media(max-width:760px){
+ html{scroll-padding-bottom:0}
+ .page-section{padding-bottom:70px}
+ .form-card{margin-bottom:0;scroll-margin-block:90px}
+ .form-card:focus-within{scroll-margin-bottom:0}
+ .site-footer{scroll-margin-top:80px}
+ input,textarea,select{font-size:16px}
+}

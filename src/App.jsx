@@ -181,18 +181,18 @@ function printDailyReport(){
 })()
 
  let page;
- if(path==='/')page=<Home/>;
- else if(path==='/menu'||path.startsWith('/menu/'))page=<MenuPage/>;
- else if(path==='/about')page=<AboutPage/>;
- else if(path==='/gallery')page=<GalleryPage/>;
- else if(path==='/reviews')page=<ReviewsPage/>;
- else if(path==='/contact')page=<ContactPage/>;
- else if(path==='/reservations')page=<BookingPage/>;
- else if(path==='/order')page=<OrderPage/>;
- else if(path==='/track')page=<TrackPage/>;
- else if(path==='/login'||path==='/reset-password')page=<LoginPage/>;
- else if(path==='/account')page=<AccountPage/>;
- else if(path==='/admin')page=<AdminPage/>;
+ if(path==='/')page=Home();
+ else if(path==='/menu'||path.startsWith('/menu/'))page=MenuPage();
+ else if(path==='/about')page=AboutPage();
+ else if(path==='/gallery')page=GalleryPage();
+ else if(path==='/reviews')page=ReviewsPage();
+ else if(path==='/contact')page=ContactPage();
+ else if(path==='/reservations')page=BookingPage();
+ else if(path==='/order')page=OrderPage();
+ else if(path==='/track')page=TrackPage();
+ else if(path==='/login'||path==='/reset-password')page=LoginPage();
+ else if(path==='/account')page=AccountPage();
+ else if(path==='/admin')page=AdminPage();
  else if(path==='/order-confirmation')page=<section className="section-wrap page-section narrow"><PageTitle eyebrow="THANK YOU" title="Order received" copy="Your order has been submitted to NOSH. It is pending restaurant confirmation."/>{placedOrder?<div className="tracking-result"><h2>Order #{placedOrder.order_number}</h2><p>Private tracking code</p><div className="tracking-code">{placedOrder.tracking_code}</div><p>Save both your order number and tracking code to check the status.</p><Link to="/track" className="button button-dark">Track this order</Link></div>:<p>Sign in to view your order history or use the tracking details sent at checkout.</p>}</section>;
  else page=<Home/>;
 

@@ -61,8 +61,6 @@ html{scroll-padding-top:100px;scroll-padding-bottom:42vh}body{min-height:100%;ov
  .auth-submit{min-height:52px}
  .auth-switch{margin-top:20px;padding-top:17px}
  .auth-privacy{margin-top:20px}
- .auth-page .field{scroll-margin-block:100px 45vh}
- .auth-page .field:focus-within{scroll-margin-bottom:45vh}
  .site-footer{scroll-margin-top:90px}
 }
 
@@ -137,3 +135,7 @@ html{scroll-behavior:auto;scroll-padding-top:96px;scroll-padding-bottom:16px}
  .password-toggle{width:42px;height:42px}
 }
 @media(max-width:360px){.auth-two-fields{grid-template-columns:1fr}}
+
+/* Override legacy large keyboard scroll margins: keep focus movement browser-native. */
+.auth-page .auth-form .field:focus-within{scroll-margin-top:90px;scroll-margin-bottom:20px}
+@media(max-width:760px){.auth-page .auth-form .field:focus-within{scroll-margin-top:90px;scroll-margin-bottom:20px}}

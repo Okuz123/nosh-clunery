@@ -11,3 +11,6 @@
 .drawer h3{margin-top:26px}
 .drawer .form{margin-top:14px}
 @media(max-width:760px){.enquiry{grid-template-columns:1fr;gap:28px}.admin-row{align-items:flex-start;flex-direction:column}.admin-row select{max-width:100%;width:100%}}
+
+.admin-row input{width:92px;min-width:0;padding:8px;border:1px solid var(--line);background:white}
+.admin-row button{border:1px solid var(--ink);background:transparent;padding:9px 12px}

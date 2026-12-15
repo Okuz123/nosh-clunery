@@ -379,3 +379,72 @@ body{background:#fffefa;color:#17251f;font-family:'DM Sans',sans-serif;-webkit-f
  .print-bill tr{break-inside:avoid;break-after:auto}
  .print-bill header,.print-bill-totals,.print-bill-note{break-inside:avoid}
 }
+
+
+/* NOSH menu search, top announcement and image reliability */
+.maintenance{position:relative;z-index:60;height:34px;overflow:hidden;display:flex;align-items:center;background:#b54c2f;color:#fff8eb;white-space:nowrap;font-size:10px;font-weight:700;letter-spacing:1.25px}
+.maintenance-track{display:flex;align-items:center;gap:70px;width:max-content;min-width:200%;animation:nosh-marquee 28s linear infinite}
+.maintenance-track span{flex:none}
+@keyframes nosh-marquee{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
+.maintenance:hover .maintenance-track{animation-play-state:paused}
+.header-search-button{border:1px solid #d9dcd2;background:#fffefa;color:#17251f;border-radius:999px;padding:11px 14px;font:700 11px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.header-search-button:hover,.header-search-button[aria-expanded="true"]{background:#17251f;color:#fff;border-color:#17251f}
+.site-search-panel{position:relative;z-index:45;background:#fffefa;border-bottom:1px solid #e5e2d8;box-shadow:0 18px 40px #17251f12;padding:24px clamp(18px,6vw,90px) 32px}
+.site-search-inner{max-width:1380px;margin:0 auto}
+.site-search-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.site-search-heading h2{font:600 clamp(25px,4vw,38px) 'Playfair Display',Georgia,serif;margin:4px 0 14px}
+.search-close{border:1px solid #ddd5c8;background:#fff;border-radius:50%;width:40px;height:40px;font-size:25px;cursor:pointer}
+.site-search-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px) auto;gap:9px}
+.site-search-controls input,.site-search-controls select{width:100%;min-width:0;min-height:48px;border:1px solid #dcd8cd;border-radius:8px;padding:12px 14px;background:white;color:#17251f;font:14px 'DM Sans',sans-serif}
+.site-search-controls input:focus,.site-search-controls select:focus{outline:2px solid #d5a64c;outline-offset:1px}
+.site-search-controls button,.search-category-chips button{border:1px solid #d8cbbb;background:#f4f1e8;border-radius:8px;padding:11px 16px;color:#17251f;font-size:11px;font-weight:700;cursor:pointer}
+.search-count{font-size:11px;color:#65736b;margin:12px 0 18px}
+.search-category-chips{display:flex;gap:8px;flex-wrap:wrap}
+.search-category-chips button:hover{background:#17251f;color:#fff}
+.category-tile{position:relative;isolation:isolate}
+.category-tile img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.category-tile:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,16,12,.82),rgba(8,16,12,.08) 78%)}
+.category-tile:hover img{transform:scale(1.07)}
+.feature-band>img{width:100%;display:block;background:#25362d}
+.dish-photo img{background:linear-gradient(135deg,#e8e1d5,#d2c6b4)}
+.dish-card .dish-copy{min-height:150px}
+.dish-copy>small:first-child{display:block}
+.dish-copy p{min-height:38px}
+.admin-page{border-radius:18px;overflow:hidden;box-shadow:0 18px 60px #17251f0d}
+.admin-hero{border-radius:16px;background:radial-gradient(circle at 88% 12%,#49604c 0,#263a30 32%,#17251f 72%);position:relative;overflow:hidden}
+.admin-hero:after{content:"";position:absolute;right:-70px;bottom:-150px;width:340px;height:340px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05;pointer-events:none}
+.admin-tabs{position:sticky;top:0;z-index:20;background:#fbf8f2;padding:12px 0;border-bottom:1px solid #ded5c7}
+.admin-tab{border-radius:999px;transition:all .2s}
+.admin-tab:hover{border-color:#b54c2f;color:#b54c2f}
+.admin-tab.active{background:#17251f;border-color:#17251f;box-shadow:0 5px 14px #17251f20}
+.admin-section{border-radius:14px;box-shadow:0 8px 25px #17251f06}
+.admin-section h2{font-family:'Playfair Display',Georgia,serif}
+.admin-record{gap:14px}
+.admin-record:hover{background:#fbf8f2}
+.menu-admin-record{border-radius:10px;padding:15px;margin:8px 0;background:#fff}
+.menu-admin-controls{padding:9px;background:#f8f5ee;border-radius:10px}
+.menu-admin-controls button{border-radius:7px;cursor:pointer}
+.menu-admin-controls button:hover,.admin-record-controls button:hover{background:#17251f;color:#fff;border-color:#17251f}
+.admin-forms .form-card,.site-message-form{border:1px solid #e6ddcf;border-radius:14px;box-shadow:0 8px 24px #17251f08}
+.admin-page input,.admin-page select,.admin-page textarea{border-radius:7px}
+.admin-search{border-radius:8px}
+@media(max-width:760px){
+ .maintenance{height:31px;font-size:9px}
+ .maintenance-track{animation-duration:23s}
+ .header-actions{gap:5px}
+ .header-search-button{padding:9px 10px;font-size:9px}
+ .site-search-panel{padding:18px 14px 24px}
+ .site-search-controls{grid-template-columns:1fr}
+ .site-search-controls button{min-height:42px}
+ .category-tile{min-height:180px}
+ .dish-copy p{min-height:0}
+ .admin-tabs{top:0;margin-top:10px}
+ .admin-page{border-radius:10px}
+ .admin-hero:after{display:none}
+}
+@media(max-width:420px){
+ .header-actions .track-link{display:none}
+ .header-search-button{font-size:0;width:37px;height:37px;padding:0}
+ .header-search-button:before{content:"⌕";font-size:24px;line-height:1}
+ .category-tile{min-height:170px}
+}

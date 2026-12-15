@@ -353,3 +353,29 @@ body{background:#fffefa;color:#17251f;font-family:'DM Sans',sans-serif;-webkit-f
 .owner-discount input{width:76px;padding:8px;border:1px solid #ded7cb;border-radius:8px}
 @media(max-width:900px){.owner-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owner-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.owner-console{padding-top:22px}.owner-console-hero{padding:27px 22px;display:block}.owner-console-hero>button{margin-top:20px}.owner-date-row{align-items:flex-start;flex-direction:column}.owner-kpi-grid{gap:9px}.owner-kpi-grid article{padding:16px}.owner-kpi-grid b{font-size:26px}.owner-card{padding:18px}.owner-record{align-items:flex-start;flex-direction:column}.owner-team-buttons{justify-content:flex-start}.owner-discount{align-items:flex-start;flex-wrap:wrap}.owner-line{flex-wrap:wrap}}
+
+
+/* Per-item GST labels and browser-printable local bill */
+.dish-tax-note{display:block;margin-top:9px;color:#777064;font-size:10px;letter-spacing:.02em}
+.print-bill{display:none}
+.print-bill-button{margin-top:18px}
+.print-bill table{width:100%;border-collapse:collapse;margin:22px 0;font-size:12px}
+.print-bill th,.print-bill td{padding:9px 7px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+.print-bill th{font-weight:800;background:#f4f1e8}
+.print-bill header{text-align:center;margin-bottom:22px}
+.print-bill header h1{font:600 30px Georgia,serif;margin:0 0 8px}
+.print-bill header h2{font:600 21px Georgia,serif;margin:18px 0 6px}
+.print-bill header p,.print-bill-note{font-size:11px;line-height:1.5;color:#665f56}
+.print-bill-totals{max-width:360px;margin-left:auto;text-align:right}
+.print-bill-totals p{margin:7px 0;font-size:12px}
+.print-bill-totals h3{font:600 20px Georgia,serif;margin:14px 0}
+.print-bill-note{border-top:1px solid #ddd;padding-top:12px;margin-top:25px}
+@media print{
+ @page{margin:12mm}
+ body *{visibility:hidden!important}
+ .print-bill,.print-bill *{visibility:visible!important}
+ .print-bill{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;padding:0!important;margin:0!important;color:#111!important;background:#fff!important}
+ .print-bill table{break-inside:auto}
+ .print-bill tr{break-inside:avoid;break-after:auto}
+ .print-bill header,.print-bill-totals,.print-bill-note{break-inside:avoid}
+}

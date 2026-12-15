@@ -613,3 +613,23 @@ body{background:#fffefa;color:#17251f;font-family:'DM Sans',sans-serif;-webkit-f
  .auth-form{gap:13px}
  .auth-form .field input{min-height:50px}
 }
+
+
+/* Order lifecycle, ETA and post-delivery feedback */
+.placed-order-confirmation{margin:16px 0;padding:20px;border:1px solid #d9c69e;border-radius:16px;background:linear-gradient(145deg,#f8f0df,#fffdf8);color:#213329}
+.placed-order-confirmation>span{font-size:10px;letter-spacing:.16em;font-weight:900;color:#9c4c32}
+.placed-order-confirmation h3{font:500 26px 'Playfair Display',Georgia,serif;margin:8px 0}
+.placed-order-confirmation p{line-height:1.6;color:#655e54}
+.order-feedback-form{display:grid;gap:12px;margin-top:18px;padding:18px;border:1px solid #e6ddcf;border-radius:14px;background:#faf7f1}
+.order-feedback-form h3{font:500 23px 'Playfair Display',Georgia,serif;color:#213329;margin:0}
+.order-feedback-form label{display:grid;gap:6px;font-size:12px;font-weight:750;color:#655e54}
+.order-feedback-form select,.order-feedback-form textarea{width:100%;min-height:44px;border:1px solid #ddd3c4;border-radius:9px;background:#fff;padding:10px;font:inherit;color:#24352b}
+.order-feedback-form textarea{min-height:84px;resize:vertical}
+.eta-control{display:grid;gap:5px;font-size:11px;color:#6b655d;font-weight:750}
+.eta-control select,.owner-order-controls select{min-height:40px;border:1px solid #ddd3c4;border-radius:9px;padding:8px;background:#fff;color:#24352b}
+.owner-order-controls{display:flex;flex-direction:column;gap:8px;min-width:145px}
+.admin-record-main small{display:block;margin-top:5px;line-height:1.5}
+.status-steps{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}
+.status-steps span{padding:10px 12px;border:1px solid #e3ded4;border-radius:9px;color:#81796e;background:#faf8f3;font-size:12px}
+.status-steps span.done{border-color:#b7c5b8;background:#edf3ed;color:#203c2c;font-weight:800}
+@media(max-width:650px){.owner-order-controls{width:100%;min-width:0;display:grid;grid-template-columns:1fr 1fr}.order-feedback-form{padding:14px}.status-steps{grid-template-columns:1fr 1fr}}

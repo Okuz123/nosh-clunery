@@ -305,6 +305,7 @@ export default function App(){
     if(result.data?.user&&result.data?.session){
      const u=result.data.user;
      await supabase.from('profiles').upsert({id:u.id,full_name:authForm.name.trim(),phone:authForm.phone.replace(/\D/g,''),address_line:authForm.address_line.trim(),locality:authForm.locality.trim(),pincode:authForm.pincode.trim(),landmark:authForm.landmark.trim(),role:'customer'},{onConflict:'id',ignoreDuplicates:true});
+     await supabase.functions.invoke('owner-console',{body:{action:'record_customer_activity',event_type:'login',page_label:'/account'}});
      setNotice('Your NOSH account is ready.');navigate('/account');
     }else{
      setAuthMode('signin');

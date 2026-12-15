@@ -220,3 +220,33 @@ html{scroll-behavior:auto;scroll-padding-top:96px;scroll-padding-bottom:16px}
  .auth-mode-signup .auth-panel-inner{padding:20px 15px;box-shadow:none}
  .auth-mode-forgot .auth-panel-inner,.auth-mode-reset .auth-panel-inner{padding-top:16px}
 }
+
+
+/* Auth screens: let the browser own keyboard scrolling; remove competing
+   page-level offsets and reclaim the top chrome on small screens. */
+html:has(.auth-page){scroll-behavior:auto;scroll-padding:8px 0}
+body:has(.auth-page){overflow-x:hidden}
+.auth-page{min-height:100vh;min-height:100dvh}
+.auth-page .auth-panel{min-width:0}
+.auth-page .auth-form .field,
+.auth-page .auth-form .field:focus-within{scroll-margin-block:8px 24px}
+.auth-page .auth-form input{font-size:16px;line-height:1.35}
+@media(max-width:760px){
+  body:has(.auth-page) .maintenance,
+  body:has(.auth-page) .utility,
+  body:has(.auth-page) .site-header,
+  body:has(.auth-page) .site-footer,
+  body:has(.auth-page) .floating-call{display:none!important}
+  .auth-page{display:block;min-height:100vh;min-height:100dvh;padding-bottom:24px}
+  .auth-panel{padding:16px 18px 28px!important;overflow:visible}
+  .auth-panel-inner{max-width:520px;margin:0 auto}
+  .auth-form{gap:13px}
+  .auth-form .field{scroll-margin-block:8px 24px}
+  .auth-form .field:focus-within{scroll-margin-block:8px 24px}
+  .auth-form .field input{min-height:48px;padding:12px 13px}
+  .auth-submit{min-height:50px}
+  .auth-mode-signin .auth-panel-inner{border-left:3px solid #c99a52;padding-left:15px}
+  .auth-mode-signup .auth-panel{padding:12px!important}
+  .auth-mode-signup .auth-panel-inner{padding:18px 14px;box-shadow:none}
+  .auth-privacy{margin-top:12px}
+}

@@ -9,7 +9,9 @@ Restaurant-focused responsive website for NOSH in Qazi Bagh, KP Road, Anantnag. 
 - Supabase email/password sign-up and sign-in
 - Customer order persistence for signed-in users, with database-side price calculation
 - Table request flow (WhatsApp confirmation; database record for signed-in users)
-- Staff/admin dashboard for viewing orders and reservations, changing order/booking status, and adding menu items
+- Public enquiry form with database persistence and WhatsApp follow-up
+- Full 72-item public-listing menu seeded into Supabase (prices and availability must be verified by the owner)
+- Staff/admin dashboard for reviewing orders, table requests and customer enquiries; updating their statuses; and adding menu items
 - Supabase Storage bucket for restaurant media
 - RLS policies for profiles, menu, orders, reservations, settings, promotions and activity
 
@@ -27,7 +29,7 @@ Dedicated project ref: `hbsazmdslhqzogryhoqh` (Asia South / Mumbai region). The 
 Follow `ADMIN_SETUP.md` after the owner signs up. Admin promotion is a manual owner-controlled database action; role cannot be self-edited through the website.
 
 ## Deploy
-Connect the GitHub repo to Cloudflare Pages. Build command: `npm run build`; output directory: `dist`. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the Cloudflare Pages environment settings. Add the production domain to Supabase Auth redirect URLs.
+Connect the GitHub repo to Cloudflare Pages using Git integration. Production branch: `main`; build command: `npm run build`; output directory: `dist`. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to the Cloudflare Pages environment settings. Add the production domain to Supabase Auth redirect URLs. Cloudflare account authorization and first project creation must be completed by the account owner in the Cloudflare dashboard; this repository connection alone does not deploy the site.
 
 ## Owner verification before launch
-The menu displayed without database content is a sample, not an authenticated full menu. Verify every item, price, dietary tag and image with the restaurant. Verify phone numbers, opening hours, address, booking policy and social accounts. Public listings disagree on hours; the website therefore asks visitors to call. Replace sample stock food imagery with actual restaurant photography. Orders and table requests need direct restaurant confirmation; no payment gateway is configured.
+The 72-item menu was transcribed from a public third-party listing last updated 16 Oct 2026; verify every item, price, dietary tag and image with the restaurant before launch. The menu's dish images are illustrative stock photos, not verified NOSH food photography. Verify phone numbers, opening hours, address, booking policy and social accounts. Public listings disagree on hours; the website therefore asks visitors to call. Replace sample stock food imagery with actual restaurant photography. Orders and table requests need direct restaurant confirmation; no payment gateway is configured.

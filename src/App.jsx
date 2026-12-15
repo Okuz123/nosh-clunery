@@ -47,7 +47,53 @@ export default function App(){
 
  const navigate=(to)=>{window.history.pushState({},'',to);setPath(to);window.scrollTo({top:0,behavior:'auto'});setNotice('')};
  useEffect(()=>{const pop=()=>setPath(window.location.pathname);window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop)},[]);
- useEffect(()=>{const keepFocusedFieldVisible=e=>{const el=e.target;if(!el?.matches?.('input,textarea,select'))return;window.setTimeout(()=>{el.scrollIntoView({block:'center',behavior:'smooth'});},350)};document.addEventListener('focusin',keepFocusedFieldVisible);return()=>document.removeEventListener('focusin',keepFocusedFieldVisible)},[]);
+ useEffect(()=>{
+  // Mobile browsers resize the visual viewport when the software keyboard opens.
+  // Avoid smooth scrollIntoView here: it can fight the keyboard's own scroll and
+  // send the form towards the footer. Instead, move only enough to reveal the field.
+  let activeField=null;
+  let settleTimer=null;
+  const reveal=()=>{
+   if(!activeField || !activeField.isConnected) return;
+   const vv=window.visualViewport;
+   const viewportTop=vv?vv.offsetTop:0;
+   const viewportBottom=vv?vv.offsetTop+vv.height:window.innerHeight;
+   const rect=activeField.getBoundingClientRect();
+   const header=document.querySelector('.site-header');
+   const headerBottom=header?header.getBoundingClientRect().bottom:0;
+   const topLimit=Math.max(viewportTop+12,headerBottom+8);
+   const bottomLimit=viewportBottom-18;
+   let delta=0;
+   if(rect.bottom>bottomLimit) delta=rect.bottom-bottomLimit;
+   else if(rect.top<topLimit) delta=rect.top-topLimit;
+   if(Math.abs(delta)>2) window.scrollBy({top:delta,behavior:'auto'});
+  };
+  const schedule=()=>{
+   window.clearTimeout(settleTimer);
+   settleTimer=window.setTimeout(()=>requestAnimationFrame(reveal),180);
+  };
+  const onFocus=e=>{
+   if(!e.target?.matches?.('input,textarea,select')) return;
+   activeField=e.target;
+   schedule();
+   window.setTimeout(schedule,350);
+   window.setTimeout(schedule,650);
+  };
+  const onBlur=e=>{if(e.target===activeField) activeField=null};
+  document.addEventListener('focusin',onFocus);
+  document.addEventListener('focusout',onBlur);
+  window.visualViewport?.addEventListener('resize',schedule);
+  window.visualViewport?.addEventListener('scroll',schedule);
+  window.addEventListener('resize',schedule);
+  return()=>{
+   window.clearTimeout(settleTimer);
+   document.removeEventListener('focusin',onFocus);
+   document.removeEventListener('focusout',onBlur);
+   window.visualViewport?.removeEventListener('resize',schedule);
+   window.visualViewport?.removeEventListener('scroll',schedule);
+   window.removeEventListener('resize',schedule);
+  };
+ },[]);
  const Link=({to,children,className='',...props})=><a href={to} className={className} onClick={e=>{e.preventDefault();navigate(to)}} {...props}>{children}</a>;
  const total=cart.reduce((sum,x)=>sum+Number(x.price)*x.qty,0);
  const staff=['admin','staff'].includes(profile?.role);

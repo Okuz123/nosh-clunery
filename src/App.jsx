@@ -208,6 +208,7 @@ export default function App(){
  useEffect(()=>{if(!supabase){setAuthReady(true);setProfileReady(true);return}let alive=true;supabase.auth.getSession().then(({data})=>{if(!alive)return;setSession(data.session);setAuthReady(true);if(!data.session)setProfileReady(true)}).catch(()=>{if(alive){setAuthReady(true);setProfileReady(true)}});const {data:{subscription}}=supabase.auth.onAuthStateChange((event,s)=>{setSession(s);setAuthReady(true);setProfileReady(!s);if(event==='PASSWORD_RECOVERY'){setAuthMode('reset');window.history.replaceState({},'', '/reset-password');setPath('/reset-password')}});return()=>{alive=false;subscription.unsubscribe()}},[]);
  useEffect(()=>{let alive=true;if(!session||!supabase){setProfile(null);setProfileReady(authReady);setProfileEditing(false);return()=>{alive=false}}setProfileReady(false);supabase.from('profiles').select('*').eq('id',session.user.id).maybeSingle().then(({data,error})=>{if(!alive)return;if(error)setNotice('Your account details could not be loaded. Please refresh.');setProfile(data);if(data){setProfileDraft({full_name:data.full_name||'',phone:data.phone||'',address_line:data.address_line||'',locality:data.locality||'',pincode:data.pincode||'',landmark:data.landmark||''});setCustomer(c=>({...c,name:c.name||data.full_name||'',phone:c.phone||data.phone||'',address:c.address||[data.address_line,data.locality,data.pincode?'PIN '+data.pincode:'',data.landmark?'Near '+data.landmark:''].filter(Boolean).join(', ')}))}setProfileReady(true)});return()=>{alive=false}},[session,authReady]);
  useEffect(()=>{if(staff&&path==='/admin')loadAdmin()},[staff,path]);
+ useEffect(()=>{if(!supabase||path!=='/admin'||ownerTab!=='customers'||!['owner','superowner'].includes(profile?.role))return;const refresh=()=>supabase.functions.invoke('owner-console',{body:{action:'list_customers'}}).then(({data,error})=>{if(!error&&!data?.error)setCustomerDirectory(data?.customers||[])});const timer=window.setInterval(refresh,30000);return()=>window.clearInterval(timer)},[path,ownerTab,profile?.role]);
  useEffect(()=>{let alive=true;if(!session||!profileReady||profile?.role!=='customer'||!supabase){setCustomerSpecialDiscount(null);return()=>{alive=false}}supabase.functions.invoke('owner-console',{body:{action:'get_my_discount'}}).then(({data,error})=>{if(!alive)return;if(error||data?.error){setCustomerSpecialDiscount(null);return}setCustomerSpecialDiscount(data?.discount||null)});return()=>{alive=false}},[session,profileReady,profile?.role]);
  useEffect(()=>{if(!session||!profileReady||profile?.role!=='customer'||!supabase||path==='/login'||path==='/reset-password')return;supabase.functions.invoke('owner-console',{body:{action:'record_customer_activity',event_type:'page_view',page_label:path}})},[session,profileReady,profile?.role,path]);
  useEffect(()=>{
@@ -221,7 +222,9 @@ export default function App(){
     if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&document.hidden){
      new Notification('NOSH · New order received',{body:'Order #'+incoming.order_number+' from '+(incoming.customer_name||'a customer')});
     }
-   }).subscribe();
+   })
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'orders'},()=>{loadAdmin()})
+   .subscribe();
   return()=>{supabase.removeChannel(channel)};
  },[staff,path]);
  useEffect(()=>{

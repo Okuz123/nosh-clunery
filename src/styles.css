@@ -17,3 +17,51 @@ html{scroll-padding-top:100px;scroll-padding-bottom:42vh}body{min-height:100%;ov
  .site-footer{scroll-margin-top:80px}
  input,textarea,select{font-size:16px}
 }
+
+
+/* NOSH authentication refresh — editorial split layout with keyboard-safe mobile flow. */
+.auth-page{min-height:calc(100svh - 143px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);background:#f7f3eb}
+.auth-visual{position:relative;min-height:690px;background:#241d17 url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1500&q=85') center/cover no-repeat;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.auth-visual-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.12),rgba(20,16,12,.84))}
+.auth-visual-copy{position:relative;z-index:1;padding:clamp(36px,7vw,100px);max-width:720px}
+.auth-monogram{display:inline-flex;font:700 28px Georgia,serif;color:#e4b878;border:1px solid #e4b878;width:54px;height:54px;align-items:center;justify-content:center;margin-bottom:35px}
+.auth-visual-copy h1{font-size:clamp(54px,6vw,88px);line-height:.98;margin:20px 0}
+.auth-visual-copy h1 em{color:#e4b878}
+.auth-visual-copy>p:not(.eyebrow){max-width:420px;color:#f1e9df;font-size:14px;line-height:1.9}
+.auth-visual-copy>small{display:block;margin-top:28px;font-size:9px;letter-spacing:2px;color:#e7d8c5}
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:65px clamp(28px,6vw,90px)}
+.auth-panel-inner{width:100%;max-width:460px}
+.auth-panel-inner h2{font-size:clamp(42px,4vw,58px);line-height:1.05;margin:13px 0;color:var(--ink)}
+.auth-intro{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 30px;max-width:390px}
+.auth-form{display:grid;gap:18px}
+.auth-form .field input{background:#fff;border:1px solid #d8cbbb;padding:15px 14px;min-height:52px;border-radius:2px}
+.auth-form .field input:focus{outline:2px solid #b88b54;outline-offset:1px;border-color:transparent}
+.auth-submit{width:100%;min-height:54px;background:#211b16;color:#fff;letter-spacing:1px;margin-top:4px}
+.auth-switch{margin-top:25px;padding-top:22px;border-top:1px solid #ded4c7;font-size:12px;color:#75695d}
+.auth-switch button{border:0;background:none;color:#8a4d31;text-decoration:underline;font-weight:700;padding:5px;cursor:pointer}
+.auth-privacy{font-size:10px;line-height:1.7;color:#95897c;margin-top:28px}
+.auth-form .setup-help{font-size:11px}
+@media(max-width:900px){.auth-page{grid-template-columns:1fr minmax(340px,.9fr)}.auth-visual{min-height:620px}.auth-panel{padding:45px 28px}}
+@media(max-width:700px){
+ .auth-page{display:flex;flex-direction:column;min-height:0}
+ .auth-visual{min-height:230px;height:230px;flex:none;background-position:center 48%}
+ .auth-visual-shade{background:linear-gradient(90deg,rgba(20,16,12,.78),rgba(20,16,12,.25))}
+ .auth-visual-copy{padding:22px 25px}
+ .auth-monogram{width:34px;height:34px;font-size:18px;margin:0 0 12px}
+ .auth-visual-copy .eyebrow{font-size:8px;margin:0}
+ .auth-visual-copy h1{font-size:37px;margin:8px 0;line-height:.98}
+ .auth-visual-copy>p:not(.eyebrow){font-size:10px;line-height:1.5;margin:7px 0;max-width:320px}
+ .auth-visual-copy>small{font-size:7px;margin-top:8px}
+ .auth-panel{align-items:flex-start;padding:34px 22px 55px}
+ .auth-panel-inner{max-width:520px;margin:0 auto}
+ .auth-panel-inner h2{font-size:42px;margin:8px 0 10px}
+ .auth-intro{font-size:12px;margin-bottom:23px}
+ .auth-form{gap:16px}
+ .auth-form .field input{font-size:16px;min-height:50px}
+ .auth-submit{min-height:52px}
+ .auth-switch{margin-top:20px;padding-top:17px}
+ .auth-privacy{margin-top:20px}
+ .auth-page .field{scroll-margin-block:100px 45vh}
+ .auth-page .field:focus-within{scroll-margin-bottom:45vh}
+ .site-footer{scroll-margin-top:90px}
+}

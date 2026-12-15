@@ -181,7 +181,8 @@ export default function App(){
  const gstTotal=cart.reduce((sum,x)=>sum+lineGst(x),0);
  const cgstTotal=cart.reduce((sum,x)=>sum+Math.round(lineGst(x)*50)/100,0);
  const sgstTotal=gstTotal-cgstTotal;
- const billTotal=total+gstTotal;
+ const deliveryFee=orderType==='delivery'&&cart.length?23:0;
+ const billTotal=total+gstTotal+deliveryFee;
  const staff=profileReady&&['admin','staff','owner','superowner'].includes(profile?.role);
  const currentCategory=path.startsWith('/menu/')?categories.find(c=>slug(c.name)===path.split('/')[2]):null;
  const visibleItems=useMemo(()=>items.filter(x=>x.available!==false),[items]);

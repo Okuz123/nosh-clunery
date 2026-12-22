@@ -13,7 +13,7 @@ Responsive, multi-page restaurant website for NOSH in Qazi Bagh, KP Road, Anantn
 - Delivery orders require browser location and are server-validated within a 5 km radius of the listed NOSH coordinates (33.73738, 75.15018). Pickup is also available.
 - Each order gets a private 12-character tracking code. Customers use order number + tracking code; the public tracking Edge Function returns only status, order type, timestamps and total.
 - Table requests and enquiries can be submitted without signing in; staff must confirm requests.
-- Admin dashboard (staff/admin only) lists orders, table requests and enquiries; staff can update statuses and manage menu items, prices, availability and categories.
+- Role-separated NOSH Control Centre: staff/admin accounts manage orders, table requests, enquiries, menu items, combos and reports; owner/superowner accounts receive a separate Owner Command Centre for team governance, customer insights, audit history, discounts and website controls.
 - No payment gateway or live driver GPS is integrated. Delivery charges and final acceptance are confirmed by NOSH.
 
 ## Run locally
@@ -24,10 +24,10 @@ Responsive, multi-page restaurant website for NOSH in Qazi Bagh, KP Road, Anantn
 - `npm run build` outputs to `dist/`
 
 ## Supabase
-Project ref: `hbsazmdslhqzogryhoqh` (Mumbai region). Database migrations are in `supabase/migrations`. The `track-order` Edge Function is in `supabase/functions/track-order/index.ts` and is deployed to the linked project. Never put a Supabase service-role key in frontend code; the public site uses only the publishable key.
+Project ref: `hbsazmdslhqzogryhoqh` (Mumbai region). Database migrations are in `supabase/migrations`. The `track-order` Edge Function is in `supabase/functions/track-order/index.ts`; the secured `owner-console` Edge Function is in `supabase/functions/owner-console/index.ts`. Both are deployed to the linked project. Never put a Supabase service-role key in frontend code; the public site uses only the publishable key.
 
-### First admin
-Create a customer account using the owner email, then promote that account to admin from the Supabase SQL editor using the setup instructions in `ADMIN_SETUP.md`. The website does not allow users to change their own role.
+### First owner
+Create a customer account using the restaurant owner's email, then promote that profile to the protected `owner` role using `ADMIN_SETUP.md`. The owner can invite administrators from the Owner Command Centre. The website does not allow customers to change their own role.
 
 ## Cloudflare
 The current deployment log showed the project running as a Cloudflare Worker at `nosh-clunery.ovais230823.workers.dev`, rather than a Pages project. Git pushes trigger the connected Cloudflare build/deploy integration. The site uses SPA fallback for nested routes.

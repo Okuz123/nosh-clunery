@@ -18,7 +18,7 @@ where id = (
 );
 ```
 
-5. Sign out and sign back in. Open `https://nosh-clunery.pages.dev/admin/login` (or choose Admin sign in from the site footer if configured). The owner role opens the private Owner Command Centre.
+5. Sign out and sign back in. Open your deployed NOSH website and visit `/admin/login`. The owner role opens the private Owner Command Centre.
 
 ## Admin sign-in and customer sign-in
 

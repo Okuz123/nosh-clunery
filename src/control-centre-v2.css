@@ -256,3 +256,68 @@ body:has(.auth-simple){background:#0e1726!important}
 @media(prefers-reduced-motion:reduce){.nosh-command-v2 button,.auth-page.auth-simple *{transition:none!important}}
 
 .auth-page.auth-simple .auth-admin-link{margin:12px 0 0;text-align:center;font-size:12px}.auth-page.auth-simple .auth-admin-link a{color:#f0c979;font-weight:800;text-decoration:none}
+
+
+/* V2.1 refinement: balanced dashboard hierarchy, accurate responsive grids and readable actions */
+.nosh-command-v2{font-family:'DM Sans',Inter,system-ui,sans-serif!important}
+.admin-page.nosh-command-v2{grid-template-rows:auto auto minmax(0,1fr)!important}
+.nosh-command-v2>.admin-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.nosh-command-v2 .admin-tabs,.nosh-command-v2 .owner-nav{max-height:calc(100svh - 28px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:thin!important;scrollbar-color:#596b83 transparent!important}
+.nosh-command-v2 .admin-tabs .admin-tab,.nosh-command-v2 .owner-nav button{position:relative!important;min-width:0!important;overflow-wrap:anywhere!important}
+.nosh-command-v2 .admin-tabs .admin-tab.active:before,.nosh-command-v2 .owner-nav button.selected:before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#243247}
+.nosh-command-v2 .admin-section,.nosh-command-v2 .owner-card{min-width:0!important;overflow-wrap:anywhere!important}
+.nosh-command-v2 .admin-section-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;margin-bottom:15px!important}
+.nosh-command-v2 .admin-section-heading h2{margin-bottom:5px!important}
+.nosh-command-v2 .admin-toolbar{padding:12px!important;border:1px solid #e5eaf0!important;border-radius:12px!important;background:#f7f9fb!important}
+.nosh-command-v2 .admin-toolbar input{flex:1 1 260px!important}
+.nosh-command-v2 .admin-toolbar select{flex:0 1 190px!important}
+.nosh-command-v2 .admin-record{border:1px solid #e7ebf1!important;border-radius:12px!important;background:#fff!important;padding:15px!important;margin:10px 0!important}
+.nosh-command-v2 .admin-record-controls{max-width:430px!important}
+.nosh-command-v2 .admin-contact-actions{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important}
+.nosh-command-v2 .admin-contact-actions a{display:inline-flex!important;align-items:center!important;min-height:35px!important;padding:7px 10px!important;border:1px solid #dbe2eb!important;border-radius:8px!important;background:#f7f9fb!important;color:#24364d!important;font-size:10px!important;font-weight:800!important;text-decoration:none!important}
+.nosh-command-v2 .admin-contact-actions a:hover{border-color:#d6a64f!important;background:#fbf4e6!important}
+.nosh-command-v2 .status-pill{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:27px!important;padding:5px 9px!important;border:1px solid transparent!important}
+.nosh-command-v2 .status-pending{background:#fff5df!important;color:#805719!important;border-color:#f0d9a9!important}
+.nosh-command-v2 .status-confirmed,.nosh-command-v2 .status-processing{background:#eaf1ff!important;color:#315b99!important;border-color:#cfddf5!important}
+.nosh-command-v2 .status-prepared,.nosh-command-v2 .status-picked_by_delivery_partner,.nosh-command-v2 .status-out_for_delivery{background:#f1ebff!important;color:#65459b!important;border-color:#ded1f5!important}
+.nosh-command-v2 .status-delivered,.nosh-command-v2 .status-completed{background:#e8f6ef!important;color:#246c4b!important;border-color:#c8e8d6!important}
+.nosh-command-v2 .status-cancelled,.nosh-command-v2 .status-declined{background:#fff0f1!important;color:#a33243!important;border-color:#f1cbd1!important}
+.nosh-command-v2 .empty-state{padding:28px 18px!important;border:1px dashed #cbd4df!important;border-radius:12px!important;background:#f8fafc!important;color:#687589!important;text-align:center!important}
+.nosh-command-v2 .admin-action-grid button{display:flex!important;align-items:center!important;justify-content:flex-start!important;position:relative!important;padding:14px!important;border-radius:11px!important;background:linear-gradient(135deg,#fffaf0,#f7f0e2)!important}
+.nosh-command-v2 .admin-action-grid button:hover{border-color:#c99b4b!important;transform:translateY(-1px)!important;box-shadow:0 7px 17px rgba(34,45,62,.08)!important}
+.nosh-command-v2 .admin-overview-grid>article{min-height:142px!important;justify-content:space-between!important;border-top:3px solid #d6a64f!important}
+.nosh-command-v2 .admin-overview-grid>article>small{color:#6d7888!important;font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.06em!important}
+.nosh-command-v2 .admin-overview-grid>article>b{font-size:30px!important;line-height:1.1!important}
+.nosh-command-v2 .admin-overview-grid>article button{align-self:flex-start!important;min-height:34px!important;padding:7px 10px!important}
+.nosh-command-v2 .owner-date-row label{display:flex!important;align-items:center!important;gap:10px!important;color:#4c5b70!important;font-size:11px!important;font-weight:800!important}
+.nosh-command-v2 .owner-date-row small{color:#687589!important;line-height:1.5!important}
+.nosh-command-v2 .owner-line,.nosh-command-v2 .owner-popular{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:11px 0!important;border-bottom:1px solid #e9edf2!important}
+.nosh-command-v2 .owner-line>span{min-width:0!important;display:grid!important;gap:4px!important}
+.nosh-command-v2 .owner-line small{color:#718096!important;font-size:10px!important}
+.nosh-command-v2 .owner-line em{flex:0 0 auto!important;padding:5px 8px!important;border-radius:999px!important;background:#f4f0e6!important;color:#775a25!important;font-size:9px!important;font-style:normal!important;font-weight:800!important}
+.nosh-command-v2 .owner-metric{display:flex!important;align-items:center!important;gap:9px!important;padding:12px 0!important;border-bottom:1px solid #e9edf2!important;color:#5d6a7d!important;font-size:12px!important}
+.nosh-command-v2 .owner-metric b{color:#172235!important;font-size:22px!important}
+.nosh-command-v2 .owner-customer-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.nosh-command-v2 .owner-customer-grid>div{min-width:0!important;padding:11px!important;overflow-wrap:anywhere!important}
+.nosh-command-v2 .owner-customer-grid small{display:block!important;color:#788497!important;font-size:9px!important;font-weight:800!important;letter-spacing:.06em!important}
+.nosh-command-v2 .owner-customer-grid b{display:block!important;margin-top:5px!important;color:#27364b!important;font-size:11px!important;line-height:1.5!important}
+.nosh-command-v2 .owner-customer-details{margin-top:13px!important;padding:12px!important;border:1px solid #e4e9f0!important;border-radius:10px!important;background:#fff!important}
+.nosh-command-v2 .owner-customer-details summary{cursor:pointer!important;color:#34445b!important;font-size:11px!important;font-weight:800!important}
+.nosh-command-v2 button:not(:disabled){cursor:pointer!important}
+.nosh-command-v2 button:active{transform:translateY(0)!important}
+.nosh-command-v2 button:disabled{filter:grayscale(.15)!important}
+@media(max-width:1080px){.nosh-command-v2>.admin-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:900px){
+ .nosh-command-v2 .admin-tabs,.nosh-command-v2 .owner-nav{max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important}
+ .nosh-command-v2 .admin-tabs .admin-tab.active:before,.nosh-command-v2 .owner-nav button.selected:before{display:none!important}
+ .nosh-command-v2 .admin-record-controls{max-width:none!important}
+ .nosh-command-v2 .owner-date-row{display:flex!important}
+}
+@media(max-width:600px){
+ .nosh-command-v2>.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .nosh-command-v2 .admin-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .nosh-command-v2 .owner-customer-grid{grid-template-columns:1fr!important}
+ .nosh-command-v2 .admin-section-heading{align-items:stretch!important}
+ .nosh-command-v2 .admin-section-heading>button{width:100%!important}
+ .nosh-command-v2 .owner-date-row{align-items:flex-start!important;flex-direction:column!important}
+}

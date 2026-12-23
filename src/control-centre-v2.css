@@ -254,3 +254,5 @@ body:has(.auth-simple){background:#0e1726!important}
  .auth-page.auth-simple .auth-panel-inner{padding:22px!important}
 }
 @media(prefers-reduced-motion:reduce){.nosh-command-v2 button,.auth-page.auth-simple *{transition:none!important}}
+
+.auth-page.auth-simple .auth-admin-link{margin:12px 0 0;text-align:center;font-size:12px}.auth-page.auth-simple .auth-admin-link a{color:#f0c979;font-weight:800;text-decoration:none}

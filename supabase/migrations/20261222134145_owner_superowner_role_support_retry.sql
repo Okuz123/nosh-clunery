@@ -1,0 +1,3 @@
+-- Idempotent second application of owner_superowner_role_support.
+-- The schema already matches the preceding migration; retained to mirror the
+-- second version recorded by the Supabase migration service.

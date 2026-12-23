@@ -1,0 +1,323 @@
+/* NOSH Control Centre V2 — midnight / brass operations console */
+:root{
+ --nosh-v2-night:#111b2b;--nosh-v2-night-2:#1b2a40;--nosh-v2-ink:#172235;
+ --nosh-v2-muted:#687589;--nosh-v2-paper:#f2f4f7;--nosh-v2-card:#fff;
+ --nosh-v2-line:#dfe4eb;--nosh-v2-brass:#d6a64f;--nosh-v2-brass-soft:#f7eedc;
+ --nosh-v2-red:#b83c4b;--nosh-v2-green:#1d8064;
+}
+body:has(.nosh-command-v2){background:var(--nosh-v2-paper)!important;color:var(--nosh-v2-ink)!important}
+.nosh-command-v2,.nosh-command-v2 *{box-sizing:border-box}
+.admin-page.nosh-command-v2,.owner-console.nosh-command-v2{
+ width:min(100% - 40px,1580px)!important;max-width:1580px!important;
+ margin:22px auto 56px!important;padding:0!important;min-width:0!important;
+ display:grid!important;grid-template-columns:264px minmax(0,1fr)!important;
+ gap:14px!important;align-items:start!important;
+}
+.nosh-command-v2>.admin-hero,.nosh-command-v2>.owner-console-hero{
+ grid-column:1/-1!important;grid-row:1!important;min-width:0!important;
+ display:flex!important;justify-content:space-between!important;align-items:center!important;
+ gap:24px!important;padding:clamp(22px,3vw,38px)!important;margin:0!important;
+ color:#f9fbff!important;border:1px solid #2c3e59!important;border-radius:20px!important;
+ background:
+ radial-gradient(ellipse at 88% 0%,rgba(214,166,79,.22),transparent 35%),
+ linear-gradient(122deg,#111b2b 0%,#1c2c43 62%,#263b56 100%)!important;
+ box-shadow:0 18px 45px rgba(17,27,43,.15)!important;
+}
+.nosh-command-v2 .admin-hero .eyebrow,.nosh-command-v2 .owner-console-hero>div>span{
+ color:#e6bd75!important;font-size:10px!important;font-weight:800!important;letter-spacing:.19em!important;
+}
+.nosh-command-v2 .admin-hero h1,.nosh-command-v2 .owner-console-hero h1{
+ margin:9px 0!important;color:#fff!important;font:700 clamp(28px,3.6vw,46px)/1.08 'DM Sans',sans-serif!important;
+ letter-spacing:-.045em!important;
+}
+.nosh-command-v2 .admin-hero h1 span{color:var(--nosh-v2-brass)!important}
+.nosh-command-v2 .admin-hero p:not(.eyebrow),.nosh-command-v2 .owner-console-hero p{
+ max-width:650px!important;color:#c7d1df!important;font-size:13px!important;line-height:1.65!important;
+}
+.nosh-command-v2 .admin-hero-actions,.nosh-command-v2 .owner-console-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:8px!important;
+}
+.nosh-command-v2 .admin-hero-actions button,.nosh-command-v2 .owner-console-actions button{
+ min-height:43px!important;padding:0 15px!important;border-radius:10px!important;
+ border:1px solid #ffffff38!important;background:#ffffff12!important;color:#f7f9fc!important;
+ font:700 11px 'DM Sans',sans-serif!important;box-shadow:none!important;
+}
+.nosh-command-v2 .admin-hero-actions button:first-child,.nosh-command-v2 .owner-console-actions button:first-child{
+ color:#1c2634!important;background:var(--nosh-v2-brass)!important;border-color:var(--nosh-v2-brass)!important;
+}
+.nosh-command-v2 .admin-hero-actions button:last-child,.nosh-command-v2 .owner-console-actions button:last-child{
+ background:#a93648!important;border-color:#a93648!important;color:#fff!important;
+}
+.nosh-command-v2 .admin-stats,.nosh-command-v2>.owner-kpi-grid{
+ grid-column:1/-1!important;grid-row:2!important;display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:0!important;
+}
+.nosh-command-v2 .admin-stats>div,.nosh-command-v2 .owner-kpi-grid>article{
+ min-width:0!important;min-height:108px!important;padding:17px!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;
+ border:1px solid var(--nosh-v2-line)!important;border-top:3px solid var(--nosh-v2-brass)!important;
+ border-radius:13px!important;background:#fff!important;box-shadow:0 7px 22px rgba(17,27,43,.045)!important;
+}
+.nosh-command-v2 .admin-stats b,.nosh-command-v2 .owner-kpi-grid b{
+ color:var(--nosh-v2-ink)!important;font:800 27px 'DM Sans',sans-serif!important;letter-spacing:-.045em!important;
+}
+.nosh-command-v2 .admin-stats small,.nosh-command-v2 .owner-kpi-grid small{
+ color:var(--nosh-v2-muted)!important;font-size:9px!important;font-weight:800!important;letter-spacing:.1em!important;
+}
+.nosh-command-v2 .admin-tabs,.nosh-command-v2 .owner-nav{
+ grid-column:1!important;grid-row:3!important;position:sticky!important;top:14px!important;z-index:5!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;
+ min-width:0!important;margin:0!important;padding:12px!important;height:max-content!important;
+ border:1px solid #263b55!important;border-radius:16px!important;
+ background:linear-gradient(180deg,#17253a,#101a2a)!important;
+ box-shadow:0 12px 30px rgba(17,27,43,.12)!important;
+}
+.nosh-command-v2 .admin-tabs:before,.nosh-command-v2 .owner-nav:before{
+ content:'WORKSPACE NAVIGATION';display:block;padding:7px 9px 12px;color:#d5b36e;
+ font-size:9px;font-weight:900;letter-spacing:.17em;
+}
+.nosh-command-v2.owner-console .owner-nav{grid-row:2!important}
+.nosh-command-v2 .admin-tab,.nosh-command-v2 .owner-nav button{
+ width:100%!important;min-height:43px!important;padding:10px 12px!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;
+ border:1px solid transparent!important;border-radius:9px!important;
+ background:transparent!important;color:#c6d0df!important;
+ font:700 11px 'DM Sans',sans-serif!important;letter-spacing:.01em!important;
+ transition:background .16s ease,border-color .16s ease,color .16s ease!important;
+}
+.nosh-command-v2 .admin-tab:hover,.nosh-command-v2 .owner-nav button:hover{
+ background:#263951!important;border-color:#3a4e68!important;color:#fff!important;
+}
+.nosh-command-v2 .admin-tab.active,.nosh-command-v2 .owner-nav button.selected{
+ color:#1b2533!important;background:linear-gradient(100deg,#e8c67f,#d6a64f)!important;
+ border-color:#e7c27a!important;box-shadow:0 5px 15px rgba(214,166,79,.2)!important;
+}
+.nosh-command-v2>.admin-section,.nosh-command-v2>.owner-card,
+.nosh-command-v2>.owner-date-row,.nosh-command-v2>.owner-grid{
+ grid-column:2!important;grid-row:auto!important;min-width:0!important;width:100%!important;
+}
+.nosh-command-v2>.admin-section,.nosh-command-v2>.owner-card{
+ margin:0!important;padding:clamp(17px,2.2vw,28px)!important;
+ border:1px solid var(--nosh-v2-line)!important;border-radius:16px!important;
+ background:var(--nosh-v2-card)!important;box-shadow:0 9px 26px rgba(17,27,43,.05)!important;
+}
+.nosh-command-v2 .admin-section h2,.nosh-command-v2 .owner-card h2{
+ margin:0 0 13px!important;color:var(--nosh-v2-ink)!important;
+ font:800 clamp(21px,2.3vw,28px)/1.2 'DM Sans',sans-serif!important;letter-spacing:-.035em!important;
+}
+.nosh-command-v2 .admin-section>p,.nosh-command-v2 .owner-card>p{
+ color:var(--nosh-v2-muted)!important;font-size:12px!important;line-height:1.7!important;
+}
+.nosh-command-v2 .admin-overview-grid,.nosh-command-v2 .owner-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;
+}
+.nosh-command-v2 .admin-overview-grid>article,.nosh-command-v2 .owner-grid>.owner-card{
+ min-width:0!important;padding:17px!important;border:1px solid var(--nosh-v2-line)!important;
+ border-radius:13px!important;background:#fafbfd!important;box-shadow:none!important;
+}
+.nosh-command-v2 .admin-overview-grid>article>b{color:var(--nosh-v2-ink)!important;font-size:28px!important}
+.nosh-command-v2 .admin-overview-grid>article button,.nosh-command-v2 .admin-action-grid button{
+ min-height:43px!important;padding:10px 12px!important;border:1px solid #d6b879!important;
+ border-radius:9px!important;background:var(--nosh-v2-brass-soft)!important;color:#57421d!important;
+ font-size:11px!important;font-weight:800!important;
+}
+.nosh-command-v2 .admin-action-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+.nosh-command-v2 .admin-action-grid button{text-align:left!important;min-height:54px!important}
+.nosh-command-v2 .admin-record,.nosh-command-v2 .owner-record{
+ display:flex!important;justify-content:space-between!important;align-items:flex-start!important;
+ gap:15px!important;padding:15px 0!important;border-bottom:1px solid #e9edf2!important;
+}
+.nosh-command-v2 .admin-record-main,.nosh-command-v2 .owner-record>div:first-child{min-width:0!important;flex:1 1 auto!important}
+.nosh-command-v2 .admin-record-main>b,.nosh-command-v2 .owner-record b{color:var(--nosh-v2-ink)!important;font-weight:800!important}
+.nosh-command-v2 .admin-record p,.nosh-command-v2 .admin-record small,
+.nosh-command-v2 .owner-record p,.nosh-command-v2 .owner-record small{color:var(--nosh-v2-muted)!important;line-height:1.55!important;overflow-wrap:anywhere!important}
+.nosh-command-v2 .admin-record-controls,.nosh-command-v2 .menu-admin-controls,
+.nosh-command-v2 .owner-team-buttons,.nosh-command-v2 .owner-order-controls{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:8px!important;min-width:0!important;
+}
+.nosh-command-v2 button,.nosh-command-v2 a,.nosh-command-v2 input,.nosh-command-v2 select,.nosh-command-v2 textarea{
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.nosh-command-v2 button:focus-visible,.nosh-command-v2 a:focus-visible,
+.nosh-command-v2 input:focus-visible,.nosh-command-v2 select:focus-visible,.nosh-command-v2 textarea:focus-visible{
+ outline:3px solid rgba(214,166,79,.45)!important;outline-offset:2px!important;
+}
+.nosh-command-v2 .admin-record-controls button,.nosh-command-v2 .menu-admin-controls button,
+.nosh-command-v2 .owner-team-buttons button,.nosh-command-v2 .owner-order-controls button{
+ min-height:39px!important;padding:8px 11px!important;border:1px solid #d8dee8!important;
+ border-radius:9px!important;background:#f3f5f8!important;color:#24364d!important;
+ font-size:10px!important;font-weight:800!important;
+}
+.nosh-command-v2 .danger-button,.nosh-command-v2 .owner-remove-discount{
+ color:#a52f43!important;background:#fff1f2!important;border-color:#efc9d0!important;
+}
+.nosh-command-v2 input,.nosh-command-v2 select,.nosh-command-v2 textarea{
+ min-width:0!important;max-width:100%!important;border:1px solid #d8dee8!important;
+ border-radius:9px!important;background:#fff!important;color:var(--nosh-v2-ink)!important;
+ padding:10px 12px!important;font:500 12px 'DM Sans',sans-serif!important;
+}
+.nosh-command-v2 .admin-toolbar,.nosh-command-v2 .owner-date-row{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+ flex-wrap:wrap!important;margin:12px 0 18px!important;
+}
+.nosh-command-v2 .owner-date-row{grid-column:2!important;grid-row:2!important;margin:0!important;padding:12px 15px!important;border:1px solid var(--nosh-v2-line)!important;border-radius:11px!important;background:#fff!important}
+.nosh-command-v2>.owner-kpi-grid{grid-column:2!important;grid-row:3!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.nosh-command-v2>.owner-grid{grid-column:2!important;grid-row:4!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.nosh-command-v2 .owner-customer-card{border:1px solid var(--nosh-v2-line)!important;border-radius:14px!important;background:#fafbfd!important;padding:17px!important;margin:12px 0!important}
+.nosh-command-v2 .owner-customer-grid>div{border:1px solid #e4e9f0!important;border-radius:9px!important;background:#fff!important}
+.nosh-command-v2 .form-card,.nosh-command-v2 .owner-invite,.nosh-command-v2 .owner-customer-form{
+ border:1px solid var(--nosh-v2-line)!important;border-radius:13px!important;background:#f8f9fb!important;padding:18px!important;box-shadow:none!important;
+}
+.nosh-command-v2 .form-card .button,.nosh-command-v2 .owner-invite .button,.nosh-command-v2 .owner-customer-form .button{
+ min-height:43px!important;border-radius:9px!important;background:var(--nosh-v2-night)!important;color:#fff!important;
+}
+.nosh-command-v2 button:disabled{opacity:.48!important;cursor:not-allowed!important;transform:none!important}
+.nosh-command-v2 .status-pill,.nosh-command-v2 .owner-customer-badge{border-radius:999px!important;font-size:9px!important;font-weight:900!important;letter-spacing:.08em!important}
+body:has(.nosh-command-v2) .floating-call{display:none!important}
+
+/* Focused dark sign-in for both customer and admin entry points */
+body:has(.auth-simple){background:#0e1726!important}
+.auth-page.auth-simple{
+ min-height:100svh!important;width:100%!important;margin:0!important;padding:24px!important;
+ display:grid!important;grid-template-columns:1fr!important;place-items:center!important;
+ background:radial-gradient(circle at 18% 12%,#263851 0,transparent 34%),linear-gradient(145deg,#0d1624,#17263b)!important;
+}
+.auth-page.auth-simple .auth-visual{display:none!important}
+.auth-page.auth-simple .auth-panel{
+ width:min(100%,480px)!important;min-height:0!important;margin:0!important;padding:0!important;
+ border:1px solid #33445d!important;border-radius:19px!important;background:#18263a!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.34)!important;color:#f5f7fb!important;
+}
+.auth-page.auth-simple .auth-panel-inner{width:100%!important;max-width:none!important;padding:clamp(23px,5vw,38px)!important}
+.auth-page.auth-simple .auth-brand-mark{
+ width:48px;height:48px;display:grid;place-items:center;margin:0 0 23px;
+ border-radius:14px;background:linear-gradient(145deg,#e3bd72,#bd8a35);color:#182235;
+ font:900 22px 'DM Sans',sans-serif;box-shadow:0 8px 22px #d6a64f35;
+}
+.auth-page.auth-simple .eyebrow{color:#e1b969!important;font-size:10px!important;letter-spacing:.18em!important}
+.auth-page.auth-simple h2{margin:8px 0 10px!important;color:#fff!important;font:800 clamp(26px,5vw,34px)/1.12 'DM Sans',sans-serif!important;letter-spacing:-.04em!important}
+.auth-page.auth-simple .auth-intro,.auth-page.auth-simple .auth-privacy{color:#b7c3d2!important;font-size:12px!important;line-height:1.65!important}
+.auth-page.auth-simple .auth-form{gap:13px!important}
+.auth-page.auth-simple .field>span{color:#dbe3ed!important;font-size:11px!important;font-weight:700!important}
+.auth-page.auth-simple .field input,.auth-page.auth-simple .field textarea,.auth-page.auth-simple .field select{
+ min-height:46px!important;border:1px solid #3b4e68!important;border-radius:10px!important;
+ background:#101b2c!important;color:#fff!important;padding:12px 13px!important;
+}
+.auth-page.auth-simple .password-wrap{background:#101b2c!important;border:1px solid #3b4e68!important;border-radius:10px!important}
+.auth-page.auth-simple .password-wrap input{border:0!important;background:transparent!important}
+.auth-page.auth-simple .password-toggle{color:#fff!important}
+.auth-page.auth-simple .auth-submit{min-height:48px!important;margin-top:5px!important;border:0!important;border-radius:10px!important;background:linear-gradient(100deg,#e3bd72,#c99743)!important;color:#1b2636!important;font-weight:900!important}
+.auth-page.auth-simple .auth-switch{margin-top:19px!important;color:#c5d0dd!important;font-size:12px!important}
+.auth-page.auth-simple .auth-switch button,.auth-page.auth-simple .auth-switch a,.auth-page.auth-simple .forgot-link{
+ color:#f0c979!important;font-weight:800!important
+}
+.auth-page.auth-simple .auth-privacy{margin-top:20px!important;border-top:1px solid #33445d!important;padding-top:15px!important}
+.auth-page.auth-simple .terms-consent,.auth-page.auth-simple .auth-location-heading{color:#c8d2df!important}
+.auth-page.auth-simple .setup-help{border:1px solid #795c2e!important;background:#382e20!important;color:#f4d99e!important}
+@media(max-width:1080px){
+ .admin-page.nosh-command-v2,.owner-console.nosh-command-v2{
+  width:calc(100% - 24px)!important;margin:12px auto 40px!important;
+  grid-template-columns:210px minmax(0,1fr)!important;gap:10px!important;
+ }
+ .nosh-command-v2 .admin-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .nosh-command-v2 .admin-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:900px){
+ .admin-page.nosh-command-v2,.owner-console.nosh-command-v2{
+  display:block!important;width:calc(100% - 20px)!important;margin:10px auto 36px!important;
+ }
+ .nosh-command-v2>.admin-hero,.nosh-command-v2>.owner-console-hero{display:block!important;margin-bottom:10px!important;padding:22px!important}
+ .nosh-command-v2 .admin-hero-actions,.nosh-command-v2 .owner-console-actions{justify-content:flex-start!important;margin-top:14px!important}
+ .nosh-command-v2 .admin-stats,.nosh-command-v2>.owner-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:0 0 10px!important}
+ .nosh-command-v2 .admin-tabs,.nosh-command-v2 .owner-nav{
+  position:sticky!important;top:0!important;z-index:20!important;
+  display:flex!important;flex-direction:row!important;align-items:stretch!important;
+  width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;
+  margin:0 0 10px!important;padding:8px!important;gap:6px!important;border-radius:11px!important;
+ }
+ .nosh-command-v2 .admin-tabs:before,.nosh-command-v2 .owner-nav:before{display:none!important}
+ .nosh-command-v2 .admin-tab,.nosh-command-v2 .owner-nav button{flex:0 0 auto!important;width:auto!important;min-height:40px!important;white-space:nowrap!important}
+ .nosh-command-v2>.admin-section,.nosh-command-v2>.owner-card{width:100%!important;margin:0 0 10px!important;padding:15px!important}
+ .nosh-command-v2>.owner-date-row{margin:0 0 10px!important}
+ .nosh-command-v2>.owner-grid{display:grid!important;grid-template-columns:1fr!important;margin:0 0 10px!important}
+ .nosh-command-v2 .admin-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .nosh-command-v2 .admin-record,.nosh-command-v2 .owner-record{flex-direction:column!important;align-items:stretch!important}
+ .nosh-command-v2 .admin-record-controls,.nosh-command-v2 .menu-admin-controls,.nosh-command-v2 .owner-team-buttons,.nosh-command-v2 .owner-order-controls{justify-content:flex-start!important}
+ .nosh-command-v2 .admin-forms{grid-template-columns:1fr!important}
+}
+@media(max-width:480px){
+ .admin-page.nosh-command-v2,.owner-console.nosh-command-v2{width:calc(100% - 14px)!important}
+ .nosh-command-v2 .admin-stats b,.nosh-command-v2 .owner-kpi-grid b{font-size:23px!important}
+ .nosh-command-v2 .admin-overview-grid{grid-template-columns:1fr!important}
+ .nosh-command-v2 .admin-hero-actions button,.nosh-command-v2 .owner-console-actions button{flex:1 1 42%!important}
+ .auth-page.auth-simple{padding:13px!important}
+ .auth-page.auth-simple .auth-panel-inner{padding:22px!important}
+}
+@media(prefers-reduced-motion:reduce){.nosh-command-v2 button,.auth-page.auth-simple *{transition:none!important}}
+
+.auth-page.auth-simple .auth-admin-link{margin:12px 0 0;text-align:center;font-size:12px}.auth-page.auth-simple .auth-admin-link a{color:#f0c979;font-weight:800;text-decoration:none}
+
+
+/* V2.1 refinement: balanced dashboard hierarchy, accurate responsive grids and readable actions */
+.nosh-command-v2{font-family:'DM Sans',Inter,system-ui,sans-serif!important}
+.admin-page.nosh-command-v2{grid-template-rows:auto auto minmax(0,1fr)!important}
+.nosh-command-v2>.admin-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.nosh-command-v2 .admin-tabs,.nosh-command-v2 .owner-nav{max-height:calc(100svh - 28px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:thin!important;scrollbar-color:#596b83 transparent!important}
+.nosh-command-v2 .admin-tabs .admin-tab,.nosh-command-v2 .owner-nav button{position:relative!important;min-width:0!important;overflow-wrap:anywhere!important}
+.nosh-command-v2 .admin-tabs .admin-tab.active:before,.nosh-command-v2 .owner-nav button.selected:before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#243247}
+.nosh-command-v2 .admin-section,.nosh-command-v2 .owner-card{min-width:0!important;overflow-wrap:anywhere!important}
+.nosh-command-v2 .admin-section-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;margin-bottom:15px!important}
+.nosh-command-v2 .admin-section-heading h2{margin-bottom:5px!important}
+.nosh-command-v2 .admin-toolbar{padding:12px!important;border:1px solid #e5eaf0!important;border-radius:12px!important;background:#f7f9fb!important}
+.nosh-command-v2 .admin-toolbar input{flex:1 1 260px!important}
+.nosh-command-v2 .admin-toolbar select{flex:0 1 190px!important}
+.nosh-command-v2 .admin-record{border:1px solid #e7ebf1!important;border-radius:12px!important;background:#fff!important;padding:15px!important;margin:10px 0!important}
+.nosh-command-v2 .admin-record-controls{max-width:430px!important}
+.nosh-command-v2 .admin-contact-actions{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important}
+.nosh-command-v2 .admin-contact-actions a{display:inline-flex!important;align-items:center!important;min-height:35px!important;padding:7px 10px!important;border:1px solid #dbe2eb!important;border-radius:8px!important;background:#f7f9fb!important;color:#24364d!important;font-size:10px!important;font-weight:800!important;text-decoration:none!important}
+.nosh-command-v2 .admin-contact-actions a:hover{border-color:#d6a64f!important;background:#fbf4e6!important}
+.nosh-command-v2 .status-pill{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:27px!important;padding:5px 9px!important;border:1px solid transparent!important}
+.nosh-command-v2 .status-pending{background:#fff5df!important;color:#805719!important;border-color:#f0d9a9!important}
+.nosh-command-v2 .status-confirmed,.nosh-command-v2 .status-processing{background:#eaf1ff!important;color:#315b99!important;border-color:#cfddf5!important}
+.nosh-command-v2 .status-prepared,.nosh-command-v2 .status-picked_by_delivery_partner,.nosh-command-v2 .status-out_for_delivery{background:#f1ebff!important;color:#65459b!important;border-color:#ded1f5!important}
+.nosh-command-v2 .status-delivered,.nosh-command-v2 .status-completed{background:#e8f6ef!important;color:#246c4b!important;border-color:#c8e8d6!important}
+.nosh-command-v2 .status-cancelled,.nosh-command-v2 .status-declined{background:#fff0f1!important;color:#a33243!important;border-color:#f1cbd1!important}
+.nosh-command-v2 .empty-state{padding:28px 18px!important;border:1px dashed #cbd4df!important;border-radius:12px!important;background:#f8fafc!important;color:#687589!important;text-align:center!important}
+.nosh-command-v2 .admin-action-grid button{display:flex!important;align-items:center!important;justify-content:flex-start!important;position:relative!important;padding:14px!important;border-radius:11px!important;background:linear-gradient(135deg,#fffaf0,#f7f0e2)!important}
+.nosh-command-v2 .admin-action-grid button:hover{border-color:#c99b4b!important;transform:translateY(-1px)!important;box-shadow:0 7px 17px rgba(34,45,62,.08)!important}
+.nosh-command-v2 .admin-overview-grid>article{min-height:142px!important;justify-content:space-between!important;border-top:3px solid #d6a64f!important}
+.nosh-command-v2 .admin-overview-grid>article>small{color:#6d7888!important;font-size:10px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.06em!important}
+.nosh-command-v2 .admin-overview-grid>article>b{font-size:30px!important;line-height:1.1!important}
+.nosh-command-v2 .admin-overview-grid>article button{align-self:flex-start!important;min-height:34px!important;padding:7px 10px!important}
+.nosh-command-v2 .owner-date-row label{display:flex!important;align-items:center!important;gap:10px!important;color:#4c5b70!important;font-size:11px!important;font-weight:800!important}
+.nosh-command-v2 .owner-date-row small{color:#687589!important;line-height:1.5!important}
+.nosh-command-v2 .owner-line,.nosh-command-v2 .owner-popular{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:11px 0!important;border-bottom:1px solid #e9edf2!important}
+.nosh-command-v2 .owner-line>span{min-width:0!important;display:grid!important;gap:4px!important}
+.nosh-command-v2 .owner-line small{color:#718096!important;font-size:10px!important}
+.nosh-command-v2 .owner-line em{flex:0 0 auto!important;padding:5px 8px!important;border-radius:999px!important;background:#f4f0e6!important;color:#775a25!important;font-size:9px!important;font-style:normal!important;font-weight:800!important}
+.nosh-command-v2 .owner-metric{display:flex!important;align-items:center!important;gap:9px!important;padding:12px 0!important;border-bottom:1px solid #e9edf2!important;color:#5d6a7d!important;font-size:12px!important}
+.nosh-command-v2 .owner-metric b{color:#172235!important;font-size:22px!important}
+.nosh-command-v2 .owner-customer-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.nosh-command-v2 .owner-customer-grid>div{min-width:0!important;padding:11px!important;overflow-wrap:anywhere!important}
+.nosh-command-v2 .owner-customer-grid small{display:block!important;color:#788497!important;font-size:9px!important;font-weight:800!important;letter-spacing:.06em!important}
+.nosh-command-v2 .owner-customer-grid b{display:block!important;margin-top:5px!important;color:#27364b!important;font-size:11px!important;line-height:1.5!important}
+.nosh-command-v2 .owner-customer-details{margin-top:13px!important;padding:12px!important;border:1px solid #e4e9f0!important;border-radius:10px!important;background:#fff!important}
+.nosh-command-v2 .owner-customer-details summary{cursor:pointer!important;color:#34445b!important;font-size:11px!important;font-weight:800!important}
+.nosh-command-v2 button:not(:disabled){cursor:pointer!important}
+.nosh-command-v2 button:active{transform:translateY(0)!important}
+.nosh-command-v2 button:disabled{filter:grayscale(.15)!important}
+@media(max-width:1080px){.nosh-command-v2>.admin-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:900px){
+ .nosh-command-v2 .admin-tabs,.nosh-command-v2 .owner-nav{max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important}
+ .nosh-command-v2 .admin-tabs .admin-tab.active:before,.nosh-command-v2 .owner-nav button.selected:before{display:none!important}
+ .nosh-command-v2 .admin-record-controls{max-width:none!important}
+ .nosh-command-v2 .owner-date-row{display:flex!important}
+}
+@media(max-width:600px){
+ .nosh-command-v2>.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .nosh-command-v2 .admin-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .nosh-command-v2 .owner-customer-grid{grid-template-columns:1fr!important}
+ .nosh-command-v2 .admin-section-heading{align-items:stretch!important}
+ .nosh-command-v2 .admin-section-heading>button{width:100%!important}
+ .nosh-command-v2 .owner-date-row{align-items:flex-start!important;flex-direction:column!important}
+}

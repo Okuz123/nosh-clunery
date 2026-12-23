@@ -18,7 +18,13 @@ where id = (
 );
 ```
 
-5. Sign out and sign back in on the NOSH website. The owner role opens the private Owner Command Centre.
+5. Sign out and sign back in. Open `https://nosh-clunery.pages.dev/admin/login` (or choose Admin sign in from the site footer if configured). The owner role opens the private Owner Command Centre.
+
+## Admin sign-in and customer sign-in
+
+- Staff and admin users sign in at `/admin/login`. This page accepts only accounts whose Supabase profile role is `staff`, `admin`, `owner`, or `superowner`.
+- Customers continue to use `/login` on the public website. The customer registration flow remains separate from admin access.
+- The admin login does not provide public registration or allow a customer account to enter the control centre.
 
 ## Administrator and staff access
 

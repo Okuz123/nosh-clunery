@@ -76,6 +76,7 @@ body:has(.nosh-command-v2){background:var(--nosh-v2-paper)!important;color:var(-
  content:'WORKSPACE NAVIGATION';display:block;padding:7px 9px 12px;color:#d5b36e;
  font-size:9px;font-weight:900;letter-spacing:.17em;
 }
+.nosh-command-v2.owner-console .owner-nav{grid-row:2!important}
 .nosh-command-v2 .admin-tab,.nosh-command-v2 .owner-nav button{
  width:100%!important;min-height:43px!important;padding:10px 12px!important;
  display:flex!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;
